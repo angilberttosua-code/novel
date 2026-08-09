@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nama Novel — Sebuah Kisah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Literata:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12131a;
+    --ink-soft: #1c1e29;
+    --parchment: #f1e9d8;
+    --parchment-dim: #cfc6ac;
+    --moss: #5c6b52;
+    --gold: #c99a3e;
+    --gold-bright: #e4b656;
+    --line: rgba(241, 233, 216, 0.14);
+    --max-w: 920px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'Literata', serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  a { color: inherit; }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+  }
+
+  /* ---------- Bookmark ribbon (signature element) ---------- */
+  .ribbon {
+    position: fixed;
+    top: 0;
+    right: 48px;
+    width: 6px;
+    height: 0%;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    z-index: 50;
+    transition: height 0.08s linear;
+  }
+  .ribbon::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 14px solid var(--gold);
+  }
+  @media (max-width: 640px) { .ribbon { right: 18px; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 0 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 15%, rgba(201,154,62,0.10), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(92,107,82,0.10), transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 96px; }
+  }
+
+  .eyebrow {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: rise 0.7s ease-out 0.1s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.02;
+    color: var(--parchment);
+    opacity: 0;
+    animation: rise 0.8s ease-out 0.25s forwards;
+  }
+
+  .hero .tagline {
+    margin-top: 22px;
+    max-width: 46ch;
+    color: var(--parchment-dim);
+    font-style: italic;
+    font-size: 1.15rem;
+    opacity: 0;
+    animation: rise 0.8s ease-out 0.4s forwards;
+  }
+
+  .cta-row {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: rise 0.8s ease-out 0.55s forwards;
+  }
+
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: 0 0 0 0 rgba(201,154,62,0.5);
+  }
+  .btn-primary:hover { box-shadow: 0 8px 24px -6px rgba(201,154,62,0.55); }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--parchment);
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover */
+  .cover {
+    aspect-ratio: 2/3;
+    background: linear-gradient(160deg, var(--ink-soft), #0d0e13);
+    border: 1px solid var(--line);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: rise 1s ease-out 0.3s forwards;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .cover img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .cover-placeholder {
+    text-align: center;
+    padding: 24px;
+  }
+  .cover-placeholder .mono { color: var(--parchment-dim); }
+  .cover-placeholder h3 {
+    color: var(--gold-bright);
+    font-size: 1.4rem;
+    margin-top: 12px;
+  }
+
+  /* ---------- Divider ---------- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--parchment-dim);
+    margin: 0 auto;
+    max-width: var(--max-w);
+    padding: 0 24px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 110px 0; }
+  .kicker {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 18px;
+  }
+  .block h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    max-width: 20ch;
+  }
+  .lede {
+    margin-top: 26px;
+    font-size: 1.08rem;
+    color: var(--parchment-dim);
+    max-width: 62ch;
+  }
+
+  /* Sinopsis */
+  .sinopsis-body {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 68ch;
+    font-size: 1.05rem;
+    color: var(--parchment-dim);
+  }
+  .sinopsis-body p:first-of-type::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 3.4rem;
+    float: left;
+    line-height: 0.8;
+    padding: 8px 10px 0 0;
+    color: var(--gold-bright);
+  }
+
+  /* Excerpt / kutipan */
+  .excerpt {
+    background: var(--ink-soft);
+    border-left: 3px solid var(--gold);
+    padding: 40px 44px;
+    margin-top: 46px;
+    max-width: 68ch;
+  }
+  .excerpt p {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--parchment);
+  }
+  .excerpt .src {
+    margin-top: 18px;
+    color: var(--gold);
+  }
+
+  /* Penulis */
+  .author {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-top: 44px;
+    max-width: 68ch;
+  }
+  @media (max-width: 560px) { .author { grid-template-columns: 1fr; } }
+  .author-photo {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .author-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .author-bio { color: var(--parchment-dim); }
+  .author-bio strong { color: var(--parchment); font-family: 'Fraunces', serif; font-size: 1.2rem; display: block; margin-bottom: 8px; }
+
+  /* Final CTA */
+  .final-cta {
+    text-align: center;
+    padding: 130px 0 100px;
+  }
+  .final-cta h2 { max-width: none; }
+  .final-cta .cta-row { justify-content: center; margin-top: 36px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+    color: var(--parchment-dim);
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--gold-bright); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="ribbon" id="ribbon"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow mono">Sebuah Novel</span>
+      <h1>Nama<br>Novel</h1>
+      <p class="tagline">Tagline atau satu kalimat yang menangkap jiwa cerita — ganti dengan kalimat pembuka yang paling menggigit dari novel Anda.</p>
+      <div class="cta-row">
+        <a href="#baca" class="btn btn-primary">Baca Online →</a>
+        <a href="#unduh" class="btn btn-ghost">Unduh PDF / EPUB</a>
+      </div>
+    </div>
+    <div class="cover">
+      <!-- Ganti dengan: <img src="cover.jpg" alt="Sampul Nama Novel"> -->
+      <div class="cover-placeholder">
+        <span class="mono">Sampul Buku</span>
+        <h3>Nama Novel</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider mono">✦</div>
+
+<!-- ================= SINOPSIS ================= -->
+<section class="block reveal" id="sinopsis">
+  <div class="wrap">
+    <span class="kicker mono">Sinopsis</span>
+    <h2>Tentang cerita ini</h2>
+    <div class="sinopsis-body">
+      <p>Paragraf pertama sinopsis. Ceritakan dunia, tokoh utama, dan konflik inti yang membuat pembaca ingin tahu lebih jauh — tanpa membocorkan akhir cerita.</p>
+      <p>Paragraf kedua, jika perlu memperdalam konteks: tema besar yang diangkat, suasana (setting waktu dan tempat), atau taruhan emosional bagi tokoh utama.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KUTIPAN ================= -->
+<section class="block reveal" id="kutipan">
+  <div class="wrap">
+    <span class="kicker mono">Kutipan</span>
+    <h2>Sepenggal dari halaman pertama</h2>
+    <div class="excerpt">
+      <p>"Tuliskan di sini satu atau dua kalimat pembuka novel Anda yang paling kuat — kutipan yang membuat pembaca ingin membalik halaman berikutnya."</p>
+      <p class="src mono">— Bab 1</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider mono">✦</div>
+
+<!-- ================= PENULIS ================= -->
+<section class="block reveal" id="penulis">
+  <div class="wrap">
+    <span class="kicker mono">Penulis</span>
+    <h2>Tentang saya</h2>
+    <div class="author">
+      <div class="author-photo">
+        <!-- Ganti dengan: <img src="foto-penulis.jpg" alt="Nama Penulis"> -->
+        <span class="mono">Foto</span>
+      </div>
+      <div class="author-bio">
+        <strong>Nama Penulis</strong>
+        <p>Satu atau dua kalimat singkat tentang siapa Anda, latar belakang menulis, atau alasan menulis novel ini. Tambahkan tautan ke media sosial atau email jika ingin dihubungi pembaca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA AKHIR / DOWNLOAD ================= -->
+<section class="final-cta reveal" id="baca">
+  <div class="wrap">
+    <span class="kicker mono">Mulai Membaca</span>
+    <h2>Siap memasuki ceritanya?</h2>
+    <p class="lede" style="margin-left:auto;margin-right:auto;">Baca langsung di browser, atau unduh untuk dibawa ke mana saja.</p>
+    <div class="cta-row" id="unduh">
+      <a href="#" class="btn btn-primary">Baca Online →</a>
+      <a href="#" class="btn btn-ghost">Unduh PDF</a>
+      <a href="#" class="btn btn-ghost">Unduh EPUB</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 Nama Penulis</span>
+    <span class="mono">Dibuat dengan ♥ untuk pembaca</span>
+  </div>
+</footer>
+
+<script>
+  // Ribbon bookmark = indikator progres scroll
+  const ribbon = document.getElementById('ribbon');
+  function updateRibbon() {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const height = h.scrollHeight - h.clientHeight;
+    const pct = height > 0 ? (scrolled / height) * 100 : 0;
+    ribbon.style.height = pct + '%';
+  }
+  document.addEventListener('scroll', updateRibbon);
+  updateRibbon();
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
